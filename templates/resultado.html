@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+    
+    <h2 class="fw-bold mb-4 text-center text-primary">
+        Resultados para: <span class="text-dark">{{ termino }}</span>
+    </h2>
+
+    {% if error %}
+        <div class="alert alert-danger">
+            <strong>Error:</strong> {{ error }}
+        </div>
+    {% endif %}
+
+    {% if foods %}
+        <div class="row g-4">
+
+            {% for food in foods %}
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 rounded-4 h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold">{{ food.food_name }}</h5>
+
+                        <p class="text-muted small">
+                            {% if food.food_description %}
+                                {{ food.food_description }}
+                            {% else %}
+                                Sin descripción disponible.
+                            {% endif %}
+                        </p>
+
+                        <span class="badge text-bg-primary">ID: {{ food.food_id }}</span>
+
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+        <div class="alert alert-warning text-center">
+            No se encontraron resultados.
+        </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-secondary rounded-pill px-4">Volver</a>
+    </div>
+
+</div>
+
+</body>
+</html>
+
